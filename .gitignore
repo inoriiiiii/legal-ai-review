@@ -16,3 +16,4 @@ test_*
 create_contract.py
 read_contract.py
 contract_ai_review.py
+.env

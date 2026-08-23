@@ -1,16 +1,14 @@
-from openai import OpenAI
-
-
 import os
+from dotenv import load_dotenv
 from openai import OpenAI
+
+
+load_dotenv()
 
 
 client = OpenAI(
     api_key="EMPTY",
-    base_url=os.getenv(
-        "MODEL_URL",
-        "http://localhost:8000/v1"
-    )
+    base_url=os.getenv("MODEL_URL")
 )
 
 def review_contract(contract):
