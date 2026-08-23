@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>合同AI审查系统</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:40px;
+}
+
+h1{
+    color:#333;
+}
+
+pre{
+    white-space:pre-wrap;
+    background:#f5f5f5;
+    padding:20px;
+    border-radius:8px;
+}
+
+button{
+    padding:10px 20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h1>
+合同AI审查系统
+</h1>
+
+
+<form 
+action="/review"
+method="post"
+enctype="multipart/form-data">
+
+
+<input 
+type="file"
+name="file"
+accept=".docx">
+
+
+<button>
+开始审查
+</button>
+
+
+</form>
+
+
+
+{% if result %}
+
+<hr>
+
+<h2>
+审查结果
+</h2>
+
+
+<pre>
+{{ result }}
+</pre>
+
+
+<a href="/download">
+下载审查报告
+</a>
+
+
+{% endif %}
+
+
+
+</body>
+
+</html>
