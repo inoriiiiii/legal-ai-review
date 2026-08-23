@@ -8,7 +8,7 @@ reports/
 *.docx
 *.pdf
 *.txt
-
+!requirements.txt
 models/
 
 test_*
