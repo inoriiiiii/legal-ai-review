@@ -8,11 +8,20 @@ from report import create_report
 
 app = Flask(__name__)
 
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 UPLOAD = "uploads"
 REPORT = "reports"
 
+ALLOWED_EXTENSIONS = {"docx"}
 
+
+def allowed_file(filename):
+    return (
+        "." in filename
+        and filename.rsplit(".",1)[1].lower()
+        in ALLOWED_EXTENSIONS
+    )
 os.makedirs(UPLOAD, exist_ok=True)
 os.makedirs(REPORT, exist_ok=True)
 
@@ -36,10 +45,11 @@ def review():
 
     file = request.files["file"]
 
+    if not allowed_file(file.filename):
+        return "只支持docx文件"
 
     if file.filename == "":
         return "文件名为空"
-
 
     path = os.path.join(
         UPLOAD,
